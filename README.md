@@ -1,32 +1,40 @@
 # ATBM Quiz — Nhập môn An toàn và Bảo mật thông tin
 
-Website trắc nghiệm tĩnh, chạy trực tiếp trên trình duyệt và có thể triển khai lên GitHub Pages, Netlify hoặc hosting tĩnh.
+Website trắc nghiệm tĩnh gồm 530 câu hỏi. Không cần cài backend hoặc cơ sở dữ liệu.
 
-## Nội dung
-- `index.html`: giao diện website.
-- `styles.css`: giao diện responsive cho máy tính và điện thoại.
-- `app.js`: xử lý chọn bộ đề, làm bài, chấm điểm và xem lại đáp án.
-- `questions.json`: ngân hàng 530 câu hỏi được trích xuất từ PDF người dùng cung cấp.
+## Chạy trên máy tính (khuyến nghị)
 
-## Cách chạy trên máy
-1. Giải nén ZIP.
-2. Mở thư mục bằng VS Code.
-3. Chạy bằng extension **Live Server** (không nên mở `index.html` trực tiếp vì trình duyệt có thể chặn `fetch` file JSON).
-4. Nhấn **Go Live** để mở website.
+**Không mở `index.html` bằng cách nhấp đúp** (địa chỉ bắt đầu bằng `file://`), vì trình duyệt thường chặn JavaScript đọc file JSON cục bộ.
+
+1. Giải nén toàn bộ website vào một thư mục.
+2. Mở thư mục đó bằng VS Code.
+3. Cài extension **Live Server** nếu máy chưa có.
+4. Nhấp chuột phải `index.html` → **Open with Live Server**.
+5. Website sẽ mở ở một địa chỉ dạng `http://127.0.0.1:5500/`.
 
 ## Đưa lên GitHub Pages
-1. Tạo một repository GitHub mới.
-2. Upload đủ 4 file trên vào thư mục gốc của repository.
-3. Mở **Settings → Pages**.
-4. Ở **Build and deployment**, chọn **Deploy from a branch**.
-5. Chọn branch `main`, folder `/ (root)`, rồi Save.
-6. Đợi GitHub Pages triển khai và mở URL được cấp.
 
-## Phân loại câu hỏi
-- Bộ lý thuyết được gom theo chủ đề kiến thức bằng từ khóa từ nội dung câu hỏi.
-- Bộ tính toán gồm các câu có dấu hiệu yêu cầu thao tác số học, mã hóa/giải mã hoặc áp dụng thuật toán.
-- PDF nguồn không cung cấp nhãn chương nhất quán cho toàn bộ 530 câu, vì vậy các nhóm chủ đề là phân loại biên tập, không phải tên chương chính thức của đề cương môn học. Nhóm “Tổng hợp / cần rà soát” giữ lại các câu chưa thể gán chủ đề đủ chắc chắn.
-- Đáp án được lấy theo dấu `*` trong PDF. Nên rà soát thủ công các câu có lỗi OCR/định dạng ở bản nguồn trước khi dùng làm đề thi chính thức.
+1. Tạo repository GitHub.
+2. Mở thư mục website sau khi giải nén.
+3. Upload **toàn bộ các file nằm bên trong thư mục** lên cùng một cấp ở repository (không chỉ upload `index.html`, không để `questions.json` trong thư mục con khác).
+4. Phải có đủ các file: `index.html`, `app.js`, `styles.css`, `questions.json`.
+5. Vào **Settings → Pages**.
+6. Chọn **Deploy from a branch**, branch `main`, thư mục `/ (root)`, rồi Save.
+7. Đợi GitHub Pages triển khai xong và mở URL website.
 
-## Ghi chú
-Website lưu kết quả gần nhất bằng `localStorage` trên trình duyệt đang sử dụng. Dữ liệu không được đồng bộ giữa các thiết bị.
+Nếu dùng Netlify, có thể kéo thả trực tiếp thư mục đã giải nén (thư mục chứa `index.html` và `questions.json`) vào trang triển khai thủ công của Netlify.
+
+## Lưu ý khi tải lên
+
+- Không đổi tên `questions.json` thành `Questions.json`, `question.json` hoặc tên khác.
+- `questions.json` phải nằm cùng cấp với `index.html` và `app.js`.
+- ZIP này chứa các file website ngay ở thư mục gốc để tránh tạo thêm một cấp thư mục ngoài ý muốn.
+- Nếu vẫn lỗi, trang sẽ hiện chi tiết HTTP/đường dẫn để xác định nguyên nhân.
+
+## Nội dung
+
+- `index.html`: giao diện.
+- `styles.css`: giao diện responsive.
+- `app.js`: điều khiển bộ đề, chấm câu, giải thích và kết quả.
+- `questions.json`: ngân hàng 530 câu hỏi.
+- `BAO_CAO_RA_SOAT_DAP_AN.md`: ghi chú rà soát đáp án.
